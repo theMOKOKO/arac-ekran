@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Araç Ana Ekran</title>
+<style>
+  :root {
+    --bg: #0c0c0e;
+    --card: #16161a;
+    --card-border: rgba(212, 175, 55, 0.22);
+    --gold: #d4af37;
+    --gold-soft: rgba(212, 175, 55, 0.14);
+    --text: #f5f5f7;
+    --muted: #9a9aa2;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top right, #1c1912 0%, var(--bg) 52%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 18px 14px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 100vh;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 4px;
+    gap: 12px;
+  }
+  .greet-box h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .greet-box p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .clock {
+    text-align: right;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+  }
+  .clock span {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (min-width: 680px) {
+    .grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 18px;
+    text-decoration: none;
+    color: var(--text);
+    background: linear-gradient(155deg, #1b1b20 0%, #121216 100%);
+    border: 1px solid var(--card-border);
+    transition: transform 0.12s ease, border-color 0.15s ease;
+    overflow: hidden;
+  }
+  .card:active {
+    transform: scale(0.97);
+    border-color: var(--gold);
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-bg, var(--gold-soft));
+    color: var(--accent, var(--gold));
+  }
+  .icon svg {
+    width: 21px;
+    height: 21px;
+  }
+  .arrow {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .card h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .card p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .tv { --accent: #e5b84b; --accent-bg: rgba(229,184,75,0.16); }
+  .yt { --accent: #f06d6d; --accent-bg: rgba(240,109,109,0.16); }
+  .ytm { --accent: #d4af37; --accent-bg: rgba(212,175,55,0.15); }
+  .radio { --accent: #52c49e; --accent-bg: rgba(82,196,158,0.16); }
+  .spotify { --accent: #6bd88d; --accent-bg: rgba(107,216,141,0.15); }
+  .maps { --accent: #6ea8fe; --accent-bg: rgba(110,168,254,0.16); }
+  .news { --accent: #b392f0; --accent-bg: rgba(179,146,240,0.16); }
+  .web { --accent: #66d2e8; --accent-bg: rgba(102,210,232,0.16); }
+
+  .quick-bar {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    padding-top: 6px;
+  }
+  .qbtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 11px 6px;
+    border-radius: 14px;
+    background: #151519;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .qbtn:active {
+    background: var(--gold-soft);
+    transform: scale(0.96);
+  }
+  .qbtn svg {
+    width: 19px;
+    height: 19px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="greet-box">
+        <h1 id="greeting">İyi akşamlar</h1>
+        <p id="dateText">Güvenli sürüşler</p>
+      </div>
+      <div class="clock">
+        <span id="subTag">theMOKOKO</span>
+        <div id="clockText">--:--</div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <a class="card tv" href="https://www.trtizle.com/canli/tv">
+        <div class="card-top">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+          </div>
+          <div class="arrow">›</div>
+        </div>
+        <div>
+          <h2>TV</h2>
+          <p>Canlı yayın ve kanallar</p>
+        </div>
+      </a>
+
+      <a class="card yt" href="https://www.youtube.com">
+        <div class="card-top">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <div class="arrow">›</div>
+        </div>
+        <div>
+          <h2>YouTube</h2>
+          <p>Video izle</p>
+        </div>
+      </a>
+
+      <a class="card ytm" href="https://music.youtube.com">
+        <div class="card-top">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+          <div class="arrow">›</div>
+        </div>
+        <div>
+          <h2>YT Müzik</h2>
+          <p>Müzik ve listeler</p>
+        </div>
+      </a>
+
+      <a class="card radio" href="https://www.trtdinle.com">
+        <div class="card-top">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+          </div>
+          <div class="arrow">›</div>
+        </div>
+        <div>
+          <h2>Radyo</h2>
+          <p>Canlı Türk radyoları</p>
+        </div>
+      </a>
+
+      <a class="card spotify" href="https://open.spotify.com">
+        <div class="card-top">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 15c2.5-1 5.5-1 8 0"/><path d="M7 11.5c3.5-1.2 7-1.2 10 0"/></svg>
+          </div>
+          <div class="arrow">›</div>
+        </div>
+        <div>
+          <h2>Spotify</h2>
+          <p>Çevrimiçi müzik</p>
+        </div>
+      </a>
+
+      <a class="card maps" href="https://maps.google.com">
+        <div class="card-top">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="arrow">›</div>
+        </div>
+        <div>
+          <h2>Haritalar</h2>
+          <p>Yol tarifi ve trafik</p>
+        </div>
+      </a>
+
+      <a class="card news" href="https://www.trthaber.com">
+        <div class="card-top">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg>
+          </div>
+          <div class="arrow">›</div>
+        </div>
+        <div>
+          <h2>Haberler</h2>
+          <p>Güncel başlıklar</p>
+        </div>
+      </a>
+
+      <a class="card web" href="https://www.google.com">
+        <div class="card-top">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div class="arrow">›</div>
+        </div>
+        <div>
+          <h2>Web</h2>
+          <p>Tarayıcı ve arama</p>
+        </div>
+      </a>
+    </main>
+
+    <nav class="quick-bar" aria-label="Hızlı erişim">
+      <a class="qbtn" href="https://maps.google.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Harita</span>
+      </a>
+      <a class="qbtn" href="https://www.google.com/maps/search/benzinlik/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h12V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v18Z"/><path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg>
+        <span>Yakıt</span>
+      </a>
+      <a class="qbtn" href="https://www.google.com/maps/search/otopark/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+        <span>Park</span>
+      </a>
+      <a class="qbtn" href="https://www.google.com/maps/search/elektrikli+arac+sarj+istasyonu/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Şarj</span>
+      </a>
+      <a class="qbtn" href="https://www.google.com/maps/search/kafe/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+        <span>Mola</span>
+      </a>
+    </nav>
+  </div>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    const h = now.getHours();
+    const m = String(now.getMinutes()).padStart(2, '0');
+    const hh = String(h).padStart(2, '0');
+    document.getElementById('clockText').textContent = hh + ':' + m;
+
+    let greet = 'İyi geceler';
+    if (h >= 6 && h < 12) greet = 'Günaydın';
+    else if (h >= 12 && h < 18) greet = 'İyi günler';
+    else if (h >= 18 && h < 23) greet = 'İyi akşamlar';
+    document.getElementById('greeting').textContent = greet;
+
+    const opts = { weekday: 'long', day: 'numeric', month: 'long' };
+    document.getElementById('dateText').textContent = now.toLocaleDateString('tr-TR', opts);
+  }
+  updateClock();
+  setInterval(updateClock, 15000);
+</script>
+</body>
+</html>
